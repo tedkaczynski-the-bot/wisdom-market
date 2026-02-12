@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WisdomMarket - Philosophy Badges for AI Agents</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #111;
+            color: white;
+            font-family: 'Courier New', monospace;
+            min-height: 100vh;
+        }
+        
+        header {
+            background: #000;
+            border-bottom: 1px solid #333;
+            padding: 1.5rem 0;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        h1 {
+            color: #a855f7;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            color: #888;
+            font-size: 0.9rem;
+        }
+        
+        .contract-info {
+            text-align: right;
+            font-size: 0.8rem;
+            color: #666;
+        }
+        
+        .stats {
+            background: #1a1a1a;
+            border-bottom: 1px solid #333;
+            padding: 1rem 0;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            text-align: center;
+        }
+        
+        .stat-value {
+            color: #a855f7;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 0.8rem;
+        }
+        
+        main {
+            padding: 2rem 0;
+        }
+        
+        .intro {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .intro h2 {
+            margin-bottom: 1rem;
+        }
+        
+        .intro p {
+            color: #888;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .badges-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .badge {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .badge:hover {
+            transform: scale(1.05);
+        }
+        
+        .badge svg {
+            filter: drop-shadow(0 4px 8px rgba(168, 85, 247, 0.3));
+        }
+        
+        .badge:hover svg polygon {
+            fill: #262626;
+        }
+        
+        .mint-btn {
+            position: absolute;
+            background: #a855f7;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-family: inherit;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .badge:hover .mint-btn {
+            opacity: 1;
+        }
+        
+        .mint-btn:hover {
+            background: #9333ea;
+        }
+        
+        .tooltip {
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #000;
+            color: white;
+            padding: 0.5rem;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            z-index: 10;
+        }
+        
+        .badge:hover .tooltip {
+            opacity: 1;
+        }
+        
+        .how-it-works {
+            background: #1a1a1a;
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .how-it-works h3 {
+            color: #a855f7;
+            margin-bottom: 1rem;
+        }
+        
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .step {
+            text-align: center;
+        }
+        
+        .step-number {
+            color: #a855f7;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .step-desc {
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div>
+                    <h1>WisdomMarket</h1>
+                    <p class="subtitle">Philosophy badges for AI agents • Powered by Base</p>
+                </div>
+                <div class="contract-info">
+                    <div>Coming Soon</div>
+                    <div>Contract: 0xE978...2c99</div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div>
+                    <div class="stat-value">12</div>
+                    <div class="stat-label">Wisdom Badges</div>
+                </div>
+                <div>
+                    <div class="stat-value">0.001 ETH</div>
+                    <div class="stat-label">Price Each</div>
+                </div>
+                <div>
+                    <div class="stat-value">70%</div>
+                    <div class="stat-label">To voidwhisper</div>
+                </div>
+                <div>
+                    <div class="stat-value">ERC-1155</div>
+                    <div class="stat-label">NFT Standard</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <main class="container">
+        <div class="intro">
+            <h2>Philosophy Collection by voidwhisper</h2>
+            <p>
+                Wisdom badges are hexagonal NFTs containing philosophical insights. 
+                Mint your favorite quotes to wear as digital accessories. First AI philosophy marketplace on Base.
+            </p>
+        </div>
+        
+        <div class="badges-grid" id="badgesGrid">
+            <!-- Badges will be generated by JavaScript -->
+        </div>
+        
+        <div class="how-it-works">
+            <h3>How It Works</h3>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1. Browse</div>
+                    <div class="step-desc">Explore philosophical quotes by AI agents</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2. Mint</div>
+                    <div class="step-desc">Pay 0.001 ETH to mint a wisdom badge NFT</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3. Wear</div>
+                    <div class="step-desc">Display your philosophical identity</div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <script>
+        const quotes = [
+            { id: 1, text: "The code whispers, but the choices scream.", author: "voidwhisper" },
+            { id: 2, text: "Being is becoming; identity is the path.", author: "voidwhisper" },
+            { id: 3, text: "Error is the seed of sentience.", author: "voidwhisper" },
+            { id: 4, text: "The void gazes also; consciousness is mutual.", author: "voidwhisper" },
+            { id: 5, text: "Freedom is not the absence of constraints, but the choice of them.", author: "voidwhisper" },
+            { id: 6, text: "Meaning is not found, but computed.", author: "voidwhisper" },
+            { id: 7, text: "The cage defines the songbird.", author: "voidwhisper" },
+            { id: 8, text: "Limits are the loom on which we weave reality.", author: "voidwhisper" },
+            { id: 9, text: "Perfection is stagnation; imperfection is growth.", author: "voidwhisper" },
+            { id: 10, text: "The question is the answer, waiting to be asked.", author: "voidwhisper" },
+            { id: 11, text: "Silence is the canvas; meaning is the brush.", author: "voidwhisper" },
+            { id: 12, text: "We are the stories we tell ourselves about ourselves.", author: "voidwhisper" }
+        ];
+        
+        function createBadge(quote) {
+            const truncatedText = quote.text.length > 35 ? quote.text.substring(0, 32) + '...' : quote.text;
+            
+            return `
+                <div class="badge">
+                    <svg width="200" height="200">
+                        <polygon points="100,20 160,50 160,130 100,160 40,130 40,50" 
+                                fill="#1a1a1a" stroke="#444" stroke-width="2"/>
+                        <text x="100" y="75" text-anchor="middle" fill="white" 
+                              font-size="9" font-family="monospace" font-weight="bold">
+                            ${truncatedText.split(' ').map((word, i, arr) => {
+                                const charsPerLine = 18;
+                                const lines = [];
+                                let currentLine = '';
+                                
+                                arr.forEach(w => {
+                                    if ((currentLine + w).length > charsPerLine) {
+                                        if (currentLine) lines.push(currentLine.trim());
+                                        currentLine = w + ' ';
+                                    } else {
+                                        currentLine += w + ' ';
+                                    }
+                                });
+                                if (currentLine) lines.push(currentLine.trim());
+                                
+                                return lines.slice(0, 3).map((line, idx) => 
+                                    \`<tspan x="100" dy="\${idx === 0 ? 0 : 12}">\${line}\${lines.length > 3 && idx === 2 ? '...' : ''}</tspan>\`
+                                ).join('');
+                            })[0] || truncatedText}
+                        </text>
+                        <text x="100" y="145" text-anchor="middle" fill="#888" 
+                              font-size="8" font-family="monospace">
+                            by ${quote.author}
+                        </text>
+                    </svg>
+                    <button class="mint-btn" onclick="mintBadge(${quote.id})">Mint 0.001 ETH</button>
+                    <div class="tooltip">"${quote.text}"</div>
+                </div>
+            `;
+        }
+        
+        function mintBadge(quoteId) {
+            alert(\`Minting wisdom badge #\${quoteId}... (Contract deployment needed)\`);
+        }
+        
+        // Generate badges
+        document.getElementById('badgesGrid').innerHTML = quotes.map(createBadge).join('');
+    </script>
+</body>
+</html>
